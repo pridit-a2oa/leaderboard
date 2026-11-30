@@ -20,7 +20,7 @@
         "meilisearch/meilisearch-php": "^1.17.0",
         "propaganistas/laravel-disposable-email": "^3.0.0",
         "protonemedia/laravel-verify-new-email": "^1.14",
-        "spatie/laravel-permission": "^8.5.0",
+        "spatie/laravel-permission": "^8.5.1",
         "spatie/laravel-webhook-client": "^3.7.0",
         "tightenco/ziggy": "^2.7.0",
         "xpaw/steam-openid": "^4.0.0"
