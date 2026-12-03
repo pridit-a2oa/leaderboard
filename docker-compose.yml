@@ -1,11 +1,11 @@
 services:
   laravel.test:
     build:
-      context: './vendor/laravel/sail/runtimes/8.5'
+      context: ./vendor/laravel/sail/runtimes/8.5
       dockerfile: Dockerfile
       args:
         WWWGROUP: '${WWWGROUP:-1000}'
-    image: 'sail-8.5/app'
+    image: sail-8.5/app
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     ports:
@@ -43,7 +43,11 @@ services:
     networks:
       - sail
     healthcheck:
-      test: ['CMD', 'mysqladmin', 'ping', '-p${DB_PASSWORD}']
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - '-p${DB_PASSWORD}'
       retries: 3
       timeout: 5s
   meilisearch:
@@ -60,13 +64,11 @@ services:
       - sail
     healthcheck:
       test:
-        [
-          'CMD',
-          'wget',
-          '--no-verbose',
-          '--spider',
-          'http://127.0.0.1:7700/health',
-        ]
+        - CMD
+        - wget
+        - '--no-verbose'
+        - '--spider'
+        - 'http://127.0.0.1:7700/health'
       retries: 3
       timeout: 5s
   mailpit:
