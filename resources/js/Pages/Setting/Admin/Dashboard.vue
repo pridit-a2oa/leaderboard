@@ -15,6 +15,7 @@ const props = defineProps({
     labels: Array,
     data: Array,
     period: Number,
+    weeks: Array,
 });
 
 const period = ref(Number(props.period) || undefined);
@@ -221,8 +222,13 @@ onBeforeUnmount(() => {
                 title="Select a time period"
                 v-model.number="period"
             >
-                <option :value="undefined">7 Days</option>
-                <option :value="14">14 Days</option>
+                <option
+                    v-for="week in weeks"
+                    :key="week.value ?? 0"
+                    :value="week.value ?? undefined"
+                >
+                    {{ week.label }}
+                </option>
             </select>
         </template>
 

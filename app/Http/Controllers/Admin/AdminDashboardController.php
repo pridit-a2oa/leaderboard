@@ -31,7 +31,7 @@ class AdminDashboardController extends SettingController
             'period' => [
                 'sometimes',
                 'integer',
-                'in:14',
+                'in:1,2,3',
                 function ($attribute, $value, $fail) {
                     if (! auth()->check()) {
                         $fail('Unauthenticated');
@@ -44,10 +44,8 @@ class AdminDashboardController extends SettingController
             ],
         ]);
 
-        $period = CarbonPeriod::create(
-            Carbon::today()->subDays(($validated['period'] ?? 7) - 1),
-            Carbon::today()
-        );
+        $end = Carbon::today()->subDays(($validated['period'] ?? 0) * 7);
+        $period = CarbonPeriod::create($end->copy()->subDays(6), $end);
 
         return Inertia::render('Setting/Admin/Dashboard', [
             'labels' => collect($period)
@@ -58,6 +56,14 @@ class AdminDashboardController extends SettingController
                     'data' => collect($period)->map(fn () => 0)->all(),
                 ])->all(),
             'period' => (int) $request->query('period'),
+            'weeks' => collect(range(0, 3))->map(function ($offset) {
+                $end = Carbon::today()->subDays($offset * 7);
+
+                return [
+                    'value' => $offset ?: null,
+                    'label' => $end->copy()->subDays(6)->format('M j').' - '.$end->format('M j'),
+                ];
+            })->all(),
         ] + $this->metadata());
     }
 }
