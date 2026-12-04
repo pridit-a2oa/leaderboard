@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ed759930aa5e5cb25e4e27f505e80132",
+    "content-hash": "5ba3949bd3312f7f5249be39849bff54",
     "packages": [
         {
             "name": "brick/math",
@@ -3071,16 +3071,16 @@
         },
         {
             "name": "propaganistas/laravel-disposable-email",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Propaganistas/Laravel-Disposable-Email.git",
-                "reference": "70fef59f57581b270a70100fb94b7e970cb3e701"
+                "reference": "c122db2140a329a63b1d4f1d6ac02c7870b0d750"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Propaganistas/Laravel-Disposable-Email/zipball/70fef59f57581b270a70100fb94b7e970cb3e701",
-                "reference": "70fef59f57581b270a70100fb94b7e970cb3e701",
+                "url": "https://api.github.com/repos/Propaganistas/Laravel-Disposable-Email/zipball/c122db2140a329a63b1d4f1d6ac02c7870b0d750",
+                "reference": "c122db2140a329a63b1d4f1d6ac02c7870b0d750",
                 "shasum": ""
             },
             "require": {
@@ -3135,7 +3135,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Propaganistas/Laravel-Disposable-Email/issues",
-                "source": "https://github.com/Propaganistas/Laravel-Disposable-Email/tree/3.0.0"
+                "source": "https://github.com/Propaganistas/Laravel-Disposable-Email/tree/3.0.1"
             },
             "funding": [
                 {
@@ -3143,7 +3143,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T19:49:40+00:00"
+            "time": "2026-12-01T12:53:17+00:00"
         },
         {
             "name": "protonemedia/laravel-verify-new-email",
