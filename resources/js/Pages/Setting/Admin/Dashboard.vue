@@ -228,9 +228,9 @@ onBeforeUnmount(() => {
 
         <apexchart
             :key="chartKey"
-            class="rounded-md bg-base-200 py-5 [&:not(:last-child)]:mb-4"
+            class="rounded-md bg-base-200 pt-4 [&:not(:last-child)]:mb-4"
             type="line"
-            height="150"
+            height="160"
             :options="chartOptions"
             :series="chartSeries"
         />
