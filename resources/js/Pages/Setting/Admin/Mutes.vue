@@ -1,30 +1,17 @@
 <script setup>
-import { BaseModal } from '@/Components/base';
 import { UserSettings } from '@/Components/features/user';
 import { FormInput, FormSelect } from '@/Components/forms/elements';
-import { Alert } from '@/Components/ui';
 import {
     faAddressCard,
     faCircle,
-    faEllipsis,
-    faPencil,
-    faPlus,
-    faTrash,
+    faCircleXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import {
     FontAwesomeIcon,
     FontAwesomeLayers,
     FontAwesomeLayersText,
 } from '@fortawesome/vue-fontawesome';
-import { Head, useForm } from '@inertiajs/vue3';
-import { ref } from 'vue';
-
-const type = ref();
-const open = ref(null);
-
-function toggle(id) {
-    open.value = open.value === id ? null : id;
-}
+import { Head, router, useForm } from '@inertiajs/vue3';
 
 defineProps({
     mutes: {
@@ -38,239 +25,155 @@ defineProps({
 
 const form = useForm({
     reason_id: '',
-    guid: '',
-});
+    id64: '',
+}).withPrecognition('post', route('user.setting.mutes.store'));
+
+const submit = () =>
+    form.submit({
+        preserveScroll: true,
+        onSuccess: () => form.reset(),
+    });
+
+const destroy = (mute) => {
+    if (
+        window.confirm(
+            'Are you sure you want to remove this mute?' +
+                (mute.relations.characters.length
+                    ? '\n\nLast active: ' +
+                      mute.relations.characters.filter(
+                          (e) =>
+                              Math.max(
+                                  ...mute.relations.characters.map(
+                                      (e) => new Date(e.last_seen_at),
+                                  ),
+                              ) === new Date(e.last_seen_at).getTime(),
+                      )[0].formatted_last_seen_at
+                    : ''),
+        )
+    ) {
+        router.delete(route('user.setting.mutes.destroy', mute.id));
+    }
+};
 </script>
 
 <template>
     <Head title="Settings &dash; Mutes" />
 
-    <Teleport to="body">
-        <BaseModal id="mute-modal" @reset="modal = false">
-            <h2 class="text-lg font-bold">{{ type }} Mute</h2>
-
-            <form @submit.prevent="submit">
-                <div class="form-control">
-                    <FormInput
-                        id="guid"
-                        type="guid"
-                        class="!border-transparent"
-                        classes="mt-4"
-                        placeholder="GUID"
-                        :error="form.errors.guid"
-                        v-model="form.guid"
-                        :readonly="type === 'Edit'"
-                        required
-                    >
-                        <FontAwesomeIcon
-                            class="text-neutral-500"
-                            :icon="faAddressCard"
-                            size="sm"
-                        />
-                    </FormInput>
-
-                    <div class="mt-4 flex items-center">
-                        <FormSelect
-                            class="!border-transparent"
-                            classes="grow"
-                            :error="form.errors.reason_id"
-                            v-model="form.reason_id"
-                            required
-                        >
-                            <option disabled selected value="">
-                                Select a reason
-                            </option>
-                            <option
-                                v-for="reason in reasons"
-                                :key="reason.id"
-                                :value="reason.id"
-                            >
-                                {{ reason.formatted_name }}
-                            </option>
-                        </FormSelect>
-
-                        <span
-                            v-if="form.reason_id"
-                            class="ml-3 cursor-pointer rounded-full border border-2 px-1.5"
-                            :title="reasons[form.reason_id - 1].description"
-                            >?</span
-                        >
-                    </div>
-
-                    <button
-                        class="no-animation btn mt-4 w-full"
-                        :class="{ 'opacity-25': form.processing }"
-                        :disabled="form.processing"
-                    >
-                        {{ type === 'Edit' ? 'Update Mute' : 'Create Mute' }}
-                    </button>
-                </div>
-            </form>
-        </BaseModal>
-    </Teleport>
-
     <UserSettings heading="Mutes">
-        <template #header>
-            <label
-                for="mute-modal"
-                role="button"
-                tabindex="0"
-                @click="
-                    type = 'New';
-                    form.reset();
+        <form
+            class="grid auto-rows-min grid-cols-[1fr_130px_auto] grid-rows-[auto_auto] gap-x-2"
+            @submit.prevent="submit"
+        >
+            <FormInput
+                id="id64"
+                type="text"
+                class="!border-transparent"
+                placeholder="GUID"
+                :error="form.errors.id64"
+                v-model="form.id64"
+                required
+                @blur="
+                    form.id64 ? form.validate('id64') : form.forgetError('id64')
                 "
             >
-                <FontAwesomeLayers class="indicator mr-0.5">
-                    <FontAwesomeIcon :icon="faAddressCard" transform="left-4" />
-                    <FontAwesomeIcon
-                        :icon="faPlus"
-                        class="indicator-item rounded-full bg-base-100 p-0.5 indicator-end indicator-bottom"
-                        size="xs"
-                        transform="shrink-2"
-                    />
-                </FontAwesomeLayers>
-            </label>
-        </template>
+                <FontAwesomeIcon
+                    class="text-neutral-500 max-md:!hidden"
+                    :icon="faAddressCard"
+                    size="sm"
+                />
+            </FormInput>
 
-        <Alert v-if="mutes.data.length === 0" message="No mutes found" />
+            <FormSelect
+                class="!border-transparent"
+                :error="form.errors.reason_id"
+                v-model="form.reason_id"
+                required
+                :title="
+                    (form.reason_id &&
+                        reasons[form.reason_id - 1].description) ||
+                    ''
+                "
+                @change="form.validate('reason_id')"
+            >
+                <option disabled selected value="">Reason</option>
+                <option
+                    v-for="reason in reasons"
+                    :key="reason.id"
+                    :value="reason.id"
+                >
+                    {{ reason.formatted_name }}
+                </option>
+            </FormSelect>
 
-        <table v-else class="table mt-2 table-fixed rounded-md bg-base-200">
+            <button
+                class="no-animation btn min-h-full btn-sm"
+                :class="{ 'opacity-25': form.processing }"
+                :disabled="form.processing"
+                @click="form.hasErrors && $event.preventDefault()"
+            >
+                Create
+            </button>
+        </form>
+
+        <table
+            v-if="mutes.data.length !== 0"
+            class="table mt-2 table-fixed rounded-md bg-base-200"
+        >
             <tbody>
                 <tr
                     v-for="(mute, key) in mutes.data"
                     :key="mute.id"
-                    class="group border-base-100 [&:not(:first-child)]:!border-t-4 [&:not(:last-child)]:!border-b-4"
-                    :class="{
-                        'opacity-25': key !== open && open !== null,
-                    }"
+                    class="border-base-100 [&:not(:first-child)]:!border-t-4 [&:not(:last-child)]:!border-b-4"
                 >
-                    <td class="w-10">
+                    <td
+                        class="w-0"
+                        :title="
+                            (mute.relations.characters.length !== 0 &&
+                                mute.relations.characters
+                                    .map((e) => e.name)
+                                    .join(', ')
+                                    .toString()) ||
+                            undefined
+                        "
+                    >
                         <FontAwesomeLayers class="indicator">
                             <FontAwesomeIcon :icon="faAddressCard" size="lg" />
                             <FontAwesomeLayers
                                 v-if="mute.characters_count"
-                                class="indicator-item cursor-pointer rounded-full indicator-end indicator-bottom"
-                                @click="toggle(key)"
+                                class="indicator-item rounded-full indicator-end indicator-bottom"
                             >
                                 <FontAwesomeIcon
                                     class="text-base-200"
                                     :icon="faCircle"
-                                    transform="right-3"
                                     size="lg"
                                 />
                                 <FontAwesomeLayersText
-                                    class="right-1 !text-left font-bold text-warning select-none"
-                                    transform="shrink-4 right-2"
-                                    title="Show/hide character(s) affected"
+                                    class="right-0.5 font-bold text-warning select-none"
+                                    transform="shrink-4"
                                     :value="mute.characters_count"
                                 />
                             </FontAwesomeLayers>
                         </FontAwesomeLayers>
                     </td>
 
-                    <td
-                        class="grid min-w-max grid-flow-col auto-rows-fr grid-cols-2 grid-rows-2 gap-x-6 text-neutral-300"
-                    >
-                        <span
-                            class="tabular-nums"
-                            :class="{
-                                'row-span-2 self-center': key !== open,
-                            }"
-                            >{{ mute.id64 }}</span
-                        >
+                    <td class="break-all tabular-nums">
+                        {{ mute.id64 }}
+                    </td>
 
-                        <span
-                            v-if="key === open"
-                            class="max-w-auto z-[1] col-span-1 max-h-0 text-xs text-warning"
-                        >
-                            {{
-                                mute.relations.characters
-                                    .map((e) => e.name)
-                                    .join(', ')
-                                    .toString()
-                            }}
-                        </span>
-
-                        <span>{{
+                    <td class="relative text-right">
+                        <span class="mr-10">{{
                             reasons[mute.reason_id - 1].formatted_name
                         }}</span>
 
-                        <span
-                            class="text-xs text-neutral-500 select-none"
-                            title="Last active"
-                        >
-                            <template
-                                v-if="mute.relations.characters.length > 0"
+                        <form @submit.prevent="destroy(mute)">
+                            <button
+                                class="btn absolute top-1/2 right-4 size-7 -translate-y-1/2 border-none !p-0 text-error/60 btn-sm hover:!bg-error/20 hover:!text-error"
+                                title="Remove"
+                                aria-label="Remove"
                             >
-                                {{
-                                    mute.relations.characters.filter(
-                                        (e) =>
-                                            Math.max(
-                                                ...mute.relations.characters.map(
-                                                    (e) =>
-                                                        new Date(
-                                                            e.last_seen_at,
-                                                        ),
-                                                ),
-                                            ) ===
-                                            new Date(e.last_seen_at).getTime(),
-                                    )[0].formatted_last_seen_at
-                                }}
-                            </template>
-
-                            <template v-else>n/a</template>
-                        </span>
-                    </td>
-
-                    <td class="w-0 pr-9">
-                        <div class="dropdown dropdown-bottom">
-                            <label class="cursor-pointer" tabindex="0">
-                                <FontAwesomeIcon :icon="faEllipsis" size="lg" />
-                            </label>
-
-                            <ul
-                                class="menu dropdown-content z-10 mt-1 w-32 rounded-md bg-base-300 p-2 shadow"
-                                tabindex="0"
-                            >
-                                <li class="mb-0.5">
-                                    <label
-                                        class="pl-2"
-                                        for="mute-modal"
-                                        role="button"
-                                        tabindex="0"
-                                        @click="
-                                            type = 'Edit';
-                                            Object.assign(
-                                                form,
-                                                Object.fromEntries(
-                                                    Object.entries(mute).filter(
-                                                        ([key]) =>
-                                                            [
-                                                                'reason_id',
-                                                                'guid',
-                                                            ].includes(key),
-                                                    ),
-                                                ),
-                                            );
-                                        "
-                                    >
-                                        <FontAwesomeIcon :icon="faPencil" />
-                                        Edit
-                                    </label>
-                                </li>
-
-                                <li>
-                                    <label
-                                        class="pl-2 text-error"
-                                        method="post"
-                                        as="button"
-                                    >
-                                        <FontAwesomeIcon :icon="faTrash" />
-                                        Delete
-                                    </label>
-                                </li>
-                            </ul>
-                        </div>
+                                <FontAwesomeIcon :icon="faCircleXmark" />
+                            </button>
+                        </form>
                     </td>
                 </tr>
             </tbody>

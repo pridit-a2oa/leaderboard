@@ -121,7 +121,7 @@ const openModal = async (webhook) => {
                             }}</span>
 
                             <button
-                                class="btn absolute top-1/2 right-4 size-7 -translate-y-1/2 border-none btn-soft !p-0 btn-sm hover:!bg-highlight"
+                                class="btn absolute top-1/2 right-4 size-7 -translate-y-1/2 border-none !p-0 text-warning/60 btn-sm hover:!bg-warning/20 hover:!text-warning"
                                 title="Inspect"
                                 aria-label="Inspect"
                                 @click="openModal(webhook)"

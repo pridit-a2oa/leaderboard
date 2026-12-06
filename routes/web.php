@@ -101,7 +101,8 @@ Route::middleware('auth')->group(function () {
                         ->only(['index']);
 
                     Route::resource('mutes', AdminMuteController::class)
-                        ->only(['index', 'store', 'update', 'destroy']);
+                        ->only(['index', 'store', 'destroy'])
+                        ->middlewareFor('store', HandlePrecognitiveRequests::class);
 
                     Route::resource('users', AdminUserController::class)
                         ->only(['index']);

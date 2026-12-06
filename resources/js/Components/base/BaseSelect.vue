@@ -6,6 +6,9 @@ defineOptions({
 });
 
 defineProps({
+    error: {
+        type: String,
+    },
     id: {
         type: String,
         default() {
@@ -26,7 +29,7 @@ const model = defineModel({
             ref="input"
             v-model="model"
             v-bind="{ ...$attrs, class: null }"
-            class="select-bordered select w-full bg-base-200"
+            class="select-bordered select w-full bg-base-200 [&:has(option:disabled:checked)]:text-neutral-600"
             :class="{ 'input-error': error }"
         >
             <slot />

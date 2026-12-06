@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Mute extends Model
 {
+    const UPDATED_AT = null;
+
     /**
      * The attributes that are mass assignable.
      *

@@ -7,7 +7,10 @@ defineProps({
 </script>
 
 <template>
-    <div v-show="message" class="mt-2">
+    <div
+        v-show="message"
+        class="col-span-full row-span-full row-start-auto mt-2"
+    >
         <p class="text-sm text-error">
             {{ message }}
         </p>

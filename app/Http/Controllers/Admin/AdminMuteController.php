@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\SettingController;
+use App\Http\Requests\StoreMuteRequest;
 use App\Models\Mute;
 use App\Models\MuteReason;
 use Illuminate\Http\RedirectResponse;
@@ -44,19 +45,11 @@ class AdminMuteController extends SettingController
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(StoreMuteRequest $request): RedirectResponse
     {
-        // Create new mute (patch)
+        $request->validated();
 
-        return back();
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request): RedirectResponse
-    {
-        // Update mute (post)
+        Mute::create($request->only('reason_id', 'id64'));
 
         return back();
     }
@@ -64,9 +57,9 @@ class AdminMuteController extends SettingController
     /**
      *  Remove the specified resource from storage.
      */
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Mute $mute): RedirectResponse
     {
-        // Delete mute (delete)
+        $mute->delete();
 
         return back();
     }
