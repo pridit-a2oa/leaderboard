@@ -83,6 +83,16 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * Passwordless auth: SessionGuard::userFromRecaller() rejects null passwords
+     * (framework 13.31+), which breaks remember-me recall. A stable empty string
+     * keeps recaller cookies valid without introducing passwords.
+     */
+    public function getAuthPassword(): string
+    {
+        return '';
+    }
+
+    /**
      * Get the user's characters.
      */
     public function characters(): HasMany
