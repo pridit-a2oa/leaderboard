@@ -200,7 +200,6 @@ return [
 
     'attributes' => [
         'reason_id' => 'reason',
-        'id64' => 'GUID',
     ],
 
 ];

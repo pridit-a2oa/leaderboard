@@ -68,7 +68,7 @@ const destroy = (mute) => {
                 id="id64"
                 type="text"
                 class="!border-transparent"
-                placeholder="GUID"
+                placeholder="ID64"
                 :error="form.errors.id64"
                 v-model="form.id64"
                 required
