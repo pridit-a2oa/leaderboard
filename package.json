@@ -16,7 +16,7 @@
         "@inertiajs/vue3": "^3.11.0",
         "@tailwindcss/postcss": "^4.3.5",
         "@tailwindcss/vite": "^4.3.5",
-        "@vitejs/devtools": "^0.8.3",
+        "@vitejs/devtools": "^0.9.1",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/server-renderer": "^3.5.47",
         "autoprefixer": "^10.7.1",
