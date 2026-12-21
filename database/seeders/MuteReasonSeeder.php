@@ -15,17 +15,22 @@ class MuteReasonSeeder extends Seeder
         MuteReason::insert([
             [
                 'name' => 'advertising',
-                'description' => 'Player joined for the sole purpose of advertisement',
+                'description' => 'Self promotion or otherwise annoying solicitation',
             ],
 
             [
                 'name' => 'disruptive',
-                'description' => 'Offensive or argumentative communication (mild but persistent)',
+                'description' => 'Offensive or argumentative (mild but persistent)',
+            ],
+
+            [
+                'name' => 'spam',
+                'description' => 'Nonsense verbage or ping abuse',
             ],
 
             [
                 'name' => 'toxic',
-                'description' => 'Racist or bigoted communication (heinous)',
+                'description' => 'Racist or bigoted (heinous)',
             ],
         ]);
     }
