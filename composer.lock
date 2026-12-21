@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "93d20d769d12d3cbf581be35f07b45f7",
+    "content-hash": "348b834e026feebe9feb3fdb3636a884",
     "packages": [
         {
             "name": "brick/math",
@@ -3909,16 +3909,16 @@
         },
         {
             "name": "spatie/laravel-permission",
-            "version": "8.6.3",
+            "version": "8.6.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-permission.git",
-                "reference": "5a7b2da0dd9ff5d4ed04fe454f15c617747e0e08"
+                "reference": "53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/5a7b2da0dd9ff5d4ed04fe454f15c617747e0e08",
-                "reference": "5a7b2da0dd9ff5d4ed04fe454f15c617747e0e08",
+                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6",
+                "reference": "53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6",
                 "shasum": ""
             },
             "require": {
@@ -3985,7 +3985,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-permission/issues",
-                "source": "https://github.com/spatie/laravel-permission/tree/8.6.3"
+                "source": "https://github.com/spatie/laravel-permission/tree/8.6.5"
             },
             "funding": [
                 {
@@ -3993,7 +3993,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-15T12:13:04+00:00"
+            "time": "2026-12-16T14:59:50+00:00"
         },
         {
             "name": "spatie/laravel-webhook-client",
